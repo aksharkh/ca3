@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #0a0908;
+    color: #f0ebe1;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0908;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c8973c;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: #c8973c;
+    color: #0a0908;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #d4af6e 0%, #c8973c 50%, #d4602a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .grain-overlay::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    animation: grain 8s steps(10) infinite;
+  }
+
+  .gold-line {
+    background: linear-gradient(90deg, transparent, #c8973c, transparent);
+    height: 1px;
+  }
+
+  .card-hover {
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden bg-amber text-obsidian font-sans font-medium px-8 py-4 text-sm tracking-widest uppercase;
+    transition: all 0.4s ease;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+
+  .btn-primary:hover {
+    @apply bg-gold;
+    box-shadow: 0 20px 60px rgba(200, 151, 60, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    @apply relative overflow-hidden border border-amber text-amber font-sans font-medium px-8 py-4 text-sm tracking-widest uppercase;
+    transition: all 0.4s ease;
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    @apply bg-amber text-obsidian;
+    box-shadow: 0 20px 60px rgba(200, 151, 60, 0.3);
+  }
+}
