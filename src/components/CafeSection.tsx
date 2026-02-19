@@ -120,7 +120,7 @@ export default function CafeSection() {
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {brewMethods.map((method, i) => (
+              {brewMethods.map((method) => (
                 <div
                   key={method.name}
                   className="group p-5 border border-cream/10 hover:border-amber/40 transition-all duration-300 relative overflow-hidden cursor-pointer card-hover"

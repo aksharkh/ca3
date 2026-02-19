@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useRef } from 'react'
 import { ChevronDown, Coffee, Wine } from 'lucide-react'
 import { motion, useSpring, useTransform, useMotionValue } from 'framer-motion'
 
